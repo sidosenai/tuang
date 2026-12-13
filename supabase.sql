@@ -10,6 +10,10 @@ create table if not exists public.tuang_docs (
 
 alter table public.tuang_docs enable row level security;
 
+-- Izin akses untuk pengguna yang sudah login (wajib di project Supabase baru)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.tuang_docs to authenticated;
+
 -- Setiap pengguna hanya bisa membaca dan mengubah barisnya sendiri
 drop policy if exists "tuang_own_rows" on public.tuang_docs;
 create policy "tuang_own_rows" on public.tuang_docs
