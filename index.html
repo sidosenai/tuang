@@ -232,6 +232,10 @@ nav #fab svg{width:26px;height:26px;stroke-width:2.6}
 #af{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:6px}#af h3{margin:0 0 2px;font-size:18px}
 #af label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 #af input{min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sf);font:inherit;font-weight:500;color:var(--ink)}
+#af .pw{position:relative;display:block}#af .pw input{width:100%;padding-right:52px}
+.eye{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--mut);display:grid;place-items:center;padding:0}
+.eye:hover{background:var(--sf2);color:var(--navy)}.eye[aria-pressed=true]{color:var(--navy)}.eye:focus-visible{outline:2px solid var(--grn)}
+.eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #af input:focus{outline:2px solid var(--grn);outline-offset:1px}
 .am{min-height:20px;font-size:13px;color:var(--mut)}.am.bad{color:var(--exp)}.am.ok{color:var(--inc)}
 .lnk{background:none;border:0;padding:6px;color:var(--navy);font-weight:700;font:inherit;font-weight:700;text-decoration:underline}
@@ -796,6 +800,7 @@ window.addEventListener('online',()=>{if(cloud.ready)schedule()});
 setInterval(async()=>{if(!cloud.ready||document.hidden||cloud.busy||cloud.pend)return;try{await loadRem();onRem()}catch(e){if(e&&e.code==='auth')signOut(true)}},20000);
 
 /* ---- layar masuk / daftar ---- */
+const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYEOFF='<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.5 6.5A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 let amode='in';
 function showAuth(msg,kind){
   $('#boot').classList.remove('on');const a=$('#auth');a.classList.add('on');
@@ -803,14 +808,17 @@ function showAuth(msg,kind){
   a.innerHTML=`<img src="${MARK}" alt="Logo Saham Mahasiswa"><h2>TUANG</h2><p class="mut" style="margin:0 0 6px">Tata kelola Keuangan by Saham Mahasiswa</p>
   <form id="af" novalidate><h3>${t[0]}</h3>
   ${amode==='newpw'?'':`<label>Email<input id="ae" type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com" required></label>`}
-  ${amode==='reset'?'':`<label>${amode==='newpw'?'Password baru':'Password'}<input id="ap" type="password" autocomplete="${amode==='in'?'current-password':'new-password'}" placeholder="${amode==='in'?'Password kamu':'Minimal 8 karakter'}" required></label>`}
+  ${amode==='reset'?'':`<label>${amode==='newpw'?'Password baru':'Password'}<span class="pw"><input id="ap" type="password" autocomplete="${amode==='in'?'current-password':'new-password'}" placeholder="${amode==='in'?'Password kamu':'Minimal 8 karakter'}" required><button type="button" id="eye" class="eye" aria-label="Tampilkan password" aria-pressed="false">${EYE}</button></span></label>`}
   <div id="am" class="am ${kind||''}" role="alert">${msg?esc(msg):''}</div>
   <button class="btn pri blk" id="asub" type="submit">${{in:'Masuk',up:'Daftar',reset:'Kirim tautan reset',newpw:'Simpan password'}[amode]}</button>
   ${amode==='in'?`<button class="lnk" type="button" data-am="reset" style="align-self:center">Lupa password?</button>`:''}
   ${(amode==='in'||amode==='up')&&CFG.google?`<div class="or"><span>atau</span></div><button class="btn blk" type="button" id="ag"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a5.9 5.9 0 0 1-5.5-4H3.2v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.5 14.1a6 6 0 0 1 0-4.2V7.3H3.2a10 10 0 0 0 0 9.4z"/><path fill="#EA4335" d="M12 6a5.4 5.4 0 0 1 3.8 1.5l2.8-2.8A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.8 5.3l3.3 2.6A6 6 0 0 1 12 6z"/></svg> Lanjut dengan Google</button>`:''}
   <p class="mut" style="text-align:center;margin:6px 0 0">${t[1]}</p></form>`;
   (a.querySelector('#ae')||a.querySelector('#ap'))?.focus()}
-$('#auth').onclick=e=>{const m=e.target.closest('[data-am]');if(m){amode=m.dataset.am;showAuth();return}
+$('#auth').addEventListener('mousedown',e=>{if(e.target.closest('#eye'))e.preventDefault()});
+$('#auth').onclick=e=>{const ey=e.target.closest('#eye');if(ey){const p=$('#ap'),show=p.type==='password',a=p.selectionStart,b=p.selectionEnd;p.type=show?'text':'password';
+    ey.innerHTML=show?EYEOFF:EYE;ey.setAttribute('aria-pressed',show);ey.setAttribute('aria-label',show?'Sembunyikan password':'Tampilkan password');p.focus();try{p.setSelectionRange(a,b)}catch(x){}return}
+  const m=e.target.closest('[data-am]');if(m){amode=m.dataset.am;showAuth();return}
   if(e.target.closest('#ag')){location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}};
 $('#auth').addEventListener('submit',async e=>{e.preventDefault();
   const em=($('#ae')?.value||'').trim(),pw=$('#ap')?.value||'',btn=$('#asub'),say=(m,k)=>{$('#am').textContent=m;$('#am').className='am '+(k||'')};
