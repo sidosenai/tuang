@@ -827,7 +827,7 @@ $('#auth').addEventListener('submit',async e=>{e.preventDefault();
   btn.disabled=true;say('Memproses…');
   try{
     if(amode==='in'){putSess(mkSess(await authCall('/token?grant_type=password',{email:em,password:pw})));await enter()}
-    else if(amode==='up'){const j=await authCall('/signup',{email:em,password:pw});
+    else if(amode==='up'){const j=await authCall('/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em,password:pw});
       if(j&&j.access_token){putSess(mkSess(j));await enter()}else{amode='in';showAuth('Pendaftaran berhasil. Cek email untuk konfirmasi, lalu masuk.','ok')}}
     else if(amode==='reset'){await authCall('/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em});amode='in';showAuth('Jika email terdaftar, tautan reset sudah dikirim.','ok')}
     else{await authCall('/user',{password:pw},'PUT');await enter()}
