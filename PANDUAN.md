@@ -1,0 +1,34 @@
+# TUANG dengan login email + Google (Supabase)
+
+Isi folder: `index.html` (aplikasi), `config.js` (isi URL dan kunci Supabase), `supabase.sql` (tabel + aturan keamanan).
+
+## 1. Buat project Supabase (gratis)
+1. Daftar di supabase.com, klik **New project**, tunggu selesai.
+2. Buka **SQL Editor**, tempel isi `supabase.sql`, klik **Run**.
+3. Buka **Project Settings > API**. Salin **Project URL** dan kunci **anon / publishable**, lalu tempel ke `config.js`.
+   Kunci anon memang publik. Data tiap pengguna diamankan oleh aturan RLS di SQL tadi, jangan pernah memakai kunci `service_role` di sini.
+
+## 2. Hosting (Netlify atau Vercel)
+- Netlify: app.netlify.com/drop, seret folder ini. Vercel: `vercel` di folder ini, atau impor dari GitHub.
+- Catat alamat situsnya, misalnya `https://tuang.netlify.app`.
+
+## 3. Atur alamat di Supabase
+**Authentication > URL Configuration**: isi **Site URL** dengan alamat situs, dan tambahkan alamat yang sama di **Redirect URLs**.
+Tanpa ini, tautan konfirmasi email, reset password, dan Google akan salah arah.
+
+## 4. Login Google (opsional)
+1. Google Cloud Console > APIs & Services > Credentials > **OAuth client ID** (Web application).
+2. Authorized redirect URI: `https://<PROJECT-ID>.supabase.co/auth/v1/callback`.
+3. Salin Client ID dan Secret ke Supabase **Authentication > Providers > Google**, aktifkan.
+
+## 5. Email
+- Konfirmasi email aktif secara default. Untuk uji coba cepat, matikan di **Authentication > Providers > Email > Confirm email**.
+- Email bawaan Supabase dibatasi jumlahnya. Untuk dipakai banyak orang, pasang SMTP sendiri di **Authentication > SMTP**.
+
+## Cara kerja
+- Daftar atau masuk lewat email+password atau Google. Sesi disimpan dan diperbarui otomatis, jadi pengguna tidak perlu login ulang.
+- Data (transaksi, akun, kategori, jadwal, bookmark, anggaran) disimpan di tabel `tuang_docs`, terpisah per pengguna.
+- Perubahan disimpan otomatis dan data dimuat ulang tiap 20 detik, jadi dua perangkat saling sinkron.
+- Kode sandi (PIN) hanya tersimpan di perangkat, tidak dikirim ke server.
+- Kalau `config.js` belum diisi, aplikasi berjalan dalam mode lokal tanpa login.
+- Tanpa internet, aplikasi tidak bisa dibuka setelah keluar akun. Penyimpanan offline belum ada.
