@@ -362,8 +362,10 @@ function seed(){
 const cloud={st:'local',uid:null,name:'',db:null,ready:false,pend:null,busy:false,again:false,rem:{},got:{},shadow:{},dead:false,def:0,deviceS:null};
 const LISTS=['txns','accounts','cats','rules','bookmarks','goals'];
 const lkey=()=>cloud.uid?'tuang.u.'+cloud.uid:KEY;
+const WEB=!!(window.TUANG_CONFIG&&/^https:\/\//.test(TUANG_CONFIG.url||'')&&!/ISI_|YOUR/i.test(TUANG_CONFIG.url||''));
+const blankS=()=>({...seed(),accounts:[{id:'a1',name:'Tunai',group:'Tunai',init:0}],txns:[],rules:[],budgets:{},memos:{},bookmarks:[],goals:[],tipDone:false});
 let S;
-try{const r=localStorage.getItem(KEY)||localStorage.getItem(OLD);S=r?JSON.parse(r):seed()}catch(e){S=seed()}
+try{const r=localStorage.getItem(KEY)||localStorage.getItem(OLD);S=r?JSON.parse(r):(WEB?blankS():seed())}catch(e){S=WEB?blankS():seed()}
 S.memos=S.memos||{};S.bookmarks=S.bookmarks||[];S.rules=S.rules||[];S.budgets=S.budgets||{};S.goals=S.goals||[];
 const save=()=>{try{localStorage.setItem(lkey(),JSON.stringify(S))}catch(e){}if(cloud.ready)schedule()};
 
