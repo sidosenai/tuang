@@ -1,4 +1,4 @@
-// Konfigurasi Supabase untuk TUANG.
+// Konfigurasi Supabase untuk CUAN.
 // Kunci "publishable" memang publik; data diamankan oleh aturan RLS di supabase.sql.
 window.TUANG_CONFIG = {
   url: "https://jpfqjddouqwpxvzzqjml.supabase.co",

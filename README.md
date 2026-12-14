@@ -1,4 +1,4 @@
-# TUANG
+# CUAN
 
 Tata kelola Keuangan by Saham Mahasiswa. Aplikasi pencatat keuangan dengan login email + Google (Supabase).
 

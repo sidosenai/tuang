@@ -1,4 +1,4 @@
-# TUANG dengan login email + Google (Supabase)
+# CUAN dengan login email + Google (Supabase)
 
 Isi folder: `index.html` (aplikasi), `config.js` (isi URL dan kunci Supabase), `supabase.sql` (tabel + aturan keamanan).
 
@@ -10,7 +10,7 @@ Isi folder: `index.html` (aplikasi), `config.js` (isi URL dan kunci Supabase), `
 
 ## 2. Hosting (Netlify atau Vercel)
 - Netlify: app.netlify.com/drop, seret folder ini. Vercel: `vercel` di folder ini, atau impor dari GitHub.
-- Catat alamat situsnya, misalnya `https://tuang.netlify.app`.
+- Catat alamat situsnya, misalnya `https://cuan.netlify.app`.
 
 ## 3. Atur alamat di Supabase
 **Authentication > URL Configuration**: isi **Site URL** dengan alamat situs, dan tambahkan alamat yang sama di **Redirect URLs**.
