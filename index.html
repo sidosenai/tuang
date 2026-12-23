@@ -545,12 +545,12 @@ function rGoals(){
     <div class="gp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(r*100)}" aria-label="Progres ${esc(g.name)}"><i style="width:${r*100}%"></i></div>
     <div class="gm"><span class="num"><b style="color:var(--ink)">${rp(p.cur)}</b> terkumpul</span><span class="num">${Math.round(r*100)}%</span></div>
     <div class="gk"><div>Sisa waktu<b>${fmtLeft(p.days)}</b></div><div>Sisa target<b class="num">${rp(Math.max(0,p.left))}</b></div>
-    <div>Setoran disarankan<b class="num">${p.left<=0?'Tercapai':p.days<0?'—':p.pm?rp(p.pm)+'/bln':'Cukup dari hasil'}</b>${p.left>0&&p.days>=0&&p.pm?`<small>tanpa hasil ${rp(p.pm0)}/bln</small>`:''}</div>
+    <div>Setoran disarankan<b class="num">${p.left<=0?'Tercapai':p.days<0?'-':p.pm?rp(p.pm)+'/bln':'Cukup dari hasil'}</b>${p.left>0&&p.days>=0&&p.pm?`<small>tanpa hasil ${rp(p.pm0)}/bln</small>`:''}</div>
     <div>${hv?'Untung / rugi':'Perkiraan hasil'}<b class="num ${hv&&gain<0?'exp':hv&&gain>0?'inc':''}">${hv?(gain<0?'−':gain>0?'+':'')+rp(gain):(+g.ret||0)+'% / th'}</b>${hv&&g.vdate?`<small>per ${fmtDate(g.vdate)}</small>`:''}</div></div>
     ${a?`<p class="note" style="padding:10px 0 0">Setoran dihitung dari transfer ke akun <b>${esc(a.name)}</b>.</p>`:''}
     <div class="gb">${a?`<button class="btn grn" data-gdep="${g.id}">Setor</button>`:''}<button class="btn" data-gval="${g.id}">Nilai saat ini</button><button class="btn" data-gedit="${g.id}">Ubah</button></div></div>`};
   main.innerHTML=`<section class="hero"><small>Terkumpul untuk target</small><div class="hv num">${rp(cur)}</div>
-    <div class="hs"><div><i class="up">◎</i><span>Total target<b class="num">${rp(tot)}</b></span></div><div><i class="dn">↻</i><span>Setoran/bulan<b class="num">${mo?rp(mo):'—'}</b></span></div></div>
+    <div class="hs"><div><i class="up">◎</i><span>Total target<b class="num">${rp(tot)}</b></span></div><div><i class="dn">↻</i><span>Setoran/bulan<b class="num">${mo?rp(mo):'-'}</b></span></div></div>
     <div class="hb"><div><span>${gs.length} target</span><span class="num">${Math.round(pr*100)}%</span></div><div class="hm"><i class="ok" style="width:${Math.min(100,pr*100)}%"></i></div></div></section>
     <section class="card">${gs.map(card).join('')}</section>
     <div class="btns"><button class="btn ghost" id="addGoal">+ Target baru</button></div>
@@ -607,7 +607,7 @@ function rTrend(){
   const ms=[...Array(6)].map((_,i)=>{const d=new Date(V.y,V.m-5+i,1),s=sums(monthTx(d.getFullYear(),d.getMonth()));return{l:BL3[d.getMonth()],y:d.getFullYear(),i:s.i,e:s.e,t:s.t}});
   if(!ms.some(m=>m.i||m.e)){main.innerHTML=empty('Belum ada data tren','Grafik muncul setelah ada pemasukan atau pengeluaran.');return}
   const mx=Math.max(1,...ms.flatMap(m=>[m.i,m.e])),H=120,avgE=Math.round(ms.reduce((a,m)=>a+m.e,0)/6),avgI=Math.round(ms.reduce((a,m)=>a+m.i,0)/6),la=ms[5],rate=la.i?Math.round(la.t/la.i*100):null;
-  main.innerHTML=`<section class="hero"><small>Rata-rata pengeluaran per bulan</small><div class="hv num">${rp(avgE)}</div><div class="hs"><div><i class="up">↑</i><span>Rata-rata masuk<b class="num">${rp(avgI)}</b></span></div><div><i class="dn">%</i><span>Sisa ${BLN[V.m]}<b class="num">${rate==null?'—':rate+'%'}</b></span></div></div></section>
+  main.innerHTML=`<section class="hero"><small>Rata-rata pengeluaran per bulan</small><div class="hv num">${rp(avgE)}</div><div class="hs"><div><i class="up">↑</i><span>Rata-rata masuk<b class="num">${rp(avgI)}</b></span></div><div><i class="dn">%</i><span>Sisa ${BLN[V.m]}<b class="num">${rate==null?'-':rate+'%'}</b></span></div></div></section>
   <section class="card"><div class="ch"><h2>6 bulan terakhir</h2><small>sampai ${BLN[V.m]}</small></div><div class="lgd"><span><i style="background:var(--inc)"></i>Pemasukan</span><span><i style="background:var(--exp)"></i>Pengeluaran</span></div>
   <div class="t2" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan terakhir">${ms.map((m,k)=>`<div class="${k===5?'now':''}"><div class="bp"><i class="a" style="height:${Math.max(3,Math.round(m.i/mx*H))}px"></i><i class="b" style="height:${Math.max(3,Math.round(m.e/mx*H))}px"></i></div>${m.l}</div>`).join('')}</div></section>
   <section class="card"><div class="tt h"><span>Bulan</span><span class="num">Masuk</span><span class="num">Keluar</span><span class="num">Selisih</span></div>${ms.slice().reverse().map(m=>`<div class="tt"><span>${m.l} ${m.y}</span><span class="num inc">${rpk(m.i)}</span><span class="num exp">${rpk(m.e)}</span><span class="num ${m.t<0?'exp':'inc'}">${m.t<0?'−':''}${rpk(m.t)}</span></div>`).join('')}</section>
