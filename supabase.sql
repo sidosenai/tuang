@@ -1,4 +1,4 @@
--- TUANG: jalankan sekali di Supabase > SQL Editor
+-- CUAN: jalankan sekali di Supabase > SQL Editor
 create table if not exists public.tuang_docs (
   user_id    uuid        not null default auth.uid() references auth.users(id) on delete cascade,
   kind       text        not null,
