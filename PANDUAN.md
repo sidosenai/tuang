@@ -8,9 +8,12 @@ Isi folder: `index.html` (aplikasi), `config.js` (isi URL dan kunci Supabase), `
 3. Buka **Project Settings > API**. Salin **Project URL** dan kunci **anon / publishable**, lalu tempel ke `config.js`.
    Kunci anon memang publik. Data tiap pengguna diamankan oleh aturan RLS di SQL tadi, jangan pernah memakai kunci `service_role` di sini.
 
-## 2. Hosting (Netlify atau Vercel)
-- Netlify: app.netlify.com/drop, seret folder ini. Vercel: `vercel` di folder ini, atau impor dari GitHub.
-- Catat alamat situsnya, misalnya `https://cuan.netlify.app`.
+## 2. Hosting (Cloudflare Workers, gratis)
+- Alamat aktif: https://cuan.sahammahasiswa-id.workers.dev
+- Cloudflare > Workers & Pages > Create application > From Git repository > Connect GitHub, pilih repo ini.
+- Project name `cuan`, Build command kosong, Deploy command `npx wrangler deploy`, Cloudflare Access mati.
+- Setiap push ke `main` otomatis tayang. Pengaturan ada di `wrangler.jsonc`, berkas yang tidak ikut tayang ada di `.assetsignore`.
+- Alamat lama di GitHub Pages dialihkan ke alamat baru.
 
 ## 3. Atur alamat di Supabase
 **Authentication > URL Configuration**: isi **Site URL** dengan alamat situs, dan tambahkan alamat yang sama di **Redirect URLs**.
