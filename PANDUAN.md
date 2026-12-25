@@ -25,7 +25,20 @@ Tanpa ini, tautan konfirmasi email, reset password, dan Google akan salah arah.
 3. Salin Client ID dan Secret ke Supabase **Authentication > Providers > Google**, aktifkan.
 
 ## 5. Email
-- Konfirmasi email aktif secara default. Untuk uji coba cepat, matikan di **Authentication > Providers > Email > Confirm email**.
+- Di project CUAN, **Confirm email** dimatikan (Authentication > Sign In / Providers), jadi pendaftar langsung masuk. Reset password lewat email belum jalan karena SMTP belum dipasang. Setelah SMTP dipasang, aktifkan lagi Confirm email dan ubah `emailReset` di `config.js` menjadi `true`.
+
+### Pengguna lupa password (khusus admin)
+
+1. Pastikan dulu yang meminta memang pemilik akun, misalnya lewat nomor atau kontak yang sudah dikenal.
+2. Buka Supabase > **SQL Editor**, jalankan (ganti email dan password sementara):
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('PasswordSementara123', extensions.gen_salt('bf'))
+where email = 'email-pengguna@contoh.com';
+```
+
+3. Kirim password sementara itu secara pribadi, dan minta pengguna segera menggantinya lewat **Lainnya > Ganti password**.
 - Email bawaan Supabase hanya untuk uji coba: 2 email per jam dan hanya ke anggota tim project. Sebelum dipakai umum, pasang SMTP sendiri di **Authentication > SMTP**.
 
 ## Cara kerja
