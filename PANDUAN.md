@@ -26,7 +26,7 @@ Tanpa ini, tautan konfirmasi email, reset password, dan Google akan salah arah.
 
 ## 5. Email
 - Konfirmasi email aktif secara default. Untuk uji coba cepat, matikan di **Authentication > Providers > Email > Confirm email**.
-- Email bawaan Supabase dibatasi jumlahnya. Untuk dipakai banyak orang, pasang SMTP sendiri di **Authentication > SMTP**.
+- Email bawaan Supabase hanya untuk uji coba: 2 email per jam dan hanya ke anggota tim project. Sebelum dipakai umum, pasang SMTP sendiri di **Authentication > SMTP**.
 
 ## Cara kerja
 - Daftar atau masuk lewat email+password atau Google. Sesi disimpan dan diperbarui otomatis, jadi pengguna tidak perlu login ulang.
@@ -34,4 +34,4 @@ Tanpa ini, tautan konfirmasi email, reset password, dan Google akan salah arah.
 - Perubahan disimpan otomatis dan data dimuat ulang tiap 20 detik, jadi dua perangkat saling sinkron.
 - Kode sandi (PIN) hanya tersimpan di perangkat, tidak dikirim ke server.
 - Kalau `config.js` belum diisi, aplikasi berjalan dalam mode lokal tanpa login.
-- Tanpa internet, aplikasi tidak bisa dibuka setelah keluar akun. Penyimpanan offline belum ada.
+- Tanpa internet, aplikasi tetap bisa dibuka dan dipakai mencatat (selama sudah pernah masuk). Perubahan dikirim dan digabung otomatis saat tersambung.
